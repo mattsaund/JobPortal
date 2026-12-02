@@ -79,6 +79,9 @@ def run() -> int:
         rows.append(_row(True, "AI", f"{status['provider_name']}, {status['keys'].get(status['provider'], 'no key needed')}"))
     else:
         rows.append(_row(None, "AI", providers.problem()))
+    if "claude_code" in providers.PROVIDERS:  # turned on with JOBPORTAL_CLAUDE_CODE=1
+        claude = osutil.find_claude()
+        rows.append(_row(True if claude else None, "Claude Code", claude or "not found: install it and sign in to it once"))
     rows.append(_row(True, "Starts at login", "yes, for scheduled searches" if osutil.has_login_item() else "no"))
 
     engine = osutil.find_pdf_engine()

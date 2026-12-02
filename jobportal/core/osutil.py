@@ -2,9 +2,10 @@
 
 What's here: opening files, folders and links with the system's own apps, desktop notifications, keeping helper programs
 from flashing a console window on Windows, starting JobPortal in the background when the user logs in (search/schedule.py
-turns that on and off), and finding two outside programs. The PDF engine (Chrome Headless Shell bundled with the app, or
+turns that on and off), and finding three outside programs. The PDF engine (Chrome Headless Shell bundled with the app, or
 an installed Chrome, Edge, Chromium or Brave) prints resumes to PDF for documents/render.py. LibreOffice reads old .doc
-files for documents/extract.py. app/doctor.py reports what was found.
+files for documents/extract.py. Claude Code runs AI tasks on the user's own Claude plan, but only when they turn that on
+(ai/provider_list.py). app/doctor.py reports what was found.
 
 Key ideas:
 - Everything is best effort. Functions return False or None when something isn't available instead of raising, and the
@@ -216,6 +217,32 @@ def find_soffice() -> str | None:
     if IS_WIN:
         return _first_existing(Path(d) / r"LibreOffice\program\soffice.exe" for d in _win_dirs())
     return None
+
+
+def find_claude() -> str | None:
+    """Claude Code's program (`claude`), or None. Looks on the PATH first, then where Claude Code's installers put it: the
+    native installer's .local/bin in the home folder on every system, then npm and Homebrew."""
+    found = shutil.which("claude")
+    if found:
+        return found
+    home = Path.home()
+    if IS_WIN:
+        npm = Path(os.environ["APPDATA"]) / "npm" / "claude.cmd" if os.environ.get("APPDATA") else None
+        return _first_existing([home / ".local" / "bin" / "claude.exe", npm])
+    return _first_existing([home / ".local" / "bin" / "claude", home / ".claude" / "local" / "claude", "/opt/homebrew/bin/claude",
+                            "/usr/local/bin/claude", home / ".npm-global" / "bin" / "claude"])
+
+
+def claude_command() -> list[str] | None:
+    """How to start Claude Code, or None when it isn't installed. On Windows an npm install is a .cmd file, and cmd.exe
+    would mangle the JSON that JobPortal passes it, so node runs Claude Code's own script instead when it can."""
+    path = find_claude()
+    if path and IS_WIN and path.lower().endswith((".cmd", ".bat")):
+        script = Path(path).parent / "node_modules" / "@anthropic-ai" / "claude-code" / "cli.js"
+        node = shutil.which("node")
+        if script.is_file() and node:
+            return [node, str(script)]
+    return [path] if path else None
 
 
 # ---------------------------------------------------------------- starting with the computer

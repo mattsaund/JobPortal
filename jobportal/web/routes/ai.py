@@ -64,10 +64,11 @@ async def connect(body: dict):
     switch to it. An empty key keeps the one already saved. The connection is checked first by asking the provider for its
     model list, so a wrong key or address is caught now rather than in the middle of a search. One the provider refuses is
     not kept (401 with the reason). A provider with no model list answers 409 until a model is named, and is then checked
-    with one small real request. Returns the status and the models."""
+    with one small real request. Claude Code takes no key and is always checked with one small request, which shows
+    whether it's signed in. Returns the status and the models."""
     pid = str(body.get("provider") or "")
     key = str(body.get("key") or "").strip()
-    if pid not in providers.PROVIDERS or providers.PROVIDERS[pid]["auth"] != "key":
+    if pid not in providers.PROVIDERS or providers.PROVIDERS[pid]["auth"] not in ("key", "claude_code"):
         raise HTTPException(400, "That AI doesn't connect with a key.")
     state = providers.saved_state(pid)
     try:
@@ -88,6 +89,8 @@ async def connect(body: dict):
     try:
         try:
             found = await ai.models(force=True)
+            if providers.PROVIDERS[pid]["auth"] == "claude_code":
+                await ai.check_connection()
         except ai.NoModelList:
             if not model:
                 providers.restore(state)

@@ -81,6 +81,10 @@ const aiReady = () => !!(S.state.ai && (S.state.ai.ready ?? S.state.ai.signed_in
 // The name of the AI in use, like "Gemini" or "Claude".
 const aiName = () => S.state.ai?.provider_name || "AI";
 const aiConnected = () => (aiReady() ? aiName() : "Not connected");
+// How much of the Claude plan is used, when Claude Code is the AI (usage "plan"), like "5-hour limit 12% used, weekly limit
+// 66% used". "" for every other AI.
+const planText = (plan) => [["five_hour", "5-hour limit"], ["seven_day", "weekly limit"]].filter(([k]) => typeof plan?.[k] === "number")
+  .map(([k, label]) => `${label} ${Math.round(plan[k] * 100)}% used`).join(", ");
 
 // Your name for the sidebar: from your standard answers, else from your AI account's sign-in.
 const yourName = () => String(S.onboarding?.answers?.name || "").trim() || String(S.state.ai?.name || "").trim();
@@ -93,9 +97,9 @@ function renderAIButton() {
     setHtml(el, `<button class="side-link connect" type="button" data-act="ai-connect" aria-label="Connect AI"><span>Connect AI</span></button>`);
     return;
   }
-  const u = S.state.usage || {};
+  const u = S.state.usage || {}, plan = planText(u.plan);
   const [dot, state] = u.capped ? [" warn", "Paused"] : +u.running ? ["", "Working"] : ["", ""];
-  setHtml(el, `<button class="side-link" type="button" data-act="ai-connect" aria-label="${esc(aiName())}, change AI" title="${esc(aiName())}">`
+  setHtml(el, `<button class="side-link" type="button" data-act="ai-connect" aria-label="${esc(aiName())}, change AI" title="${esc(plan ? `${aiName()}: ${plan}` : aiName())}">`
     + `<span class="status-dot${dot}"></span><span>${esc(aiName())}</span>${state ? `<small>${state}</small>` : ""}</button>`);
 }
 

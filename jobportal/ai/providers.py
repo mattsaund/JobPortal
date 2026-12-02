@@ -34,7 +34,7 @@ import httpx
 
 from jobportal.ai import signin
 from jobportal.ai.provider_list import PROVIDERS
-from jobportal.core import bus, settings as settings_mod
+from jobportal.core import bus, osutil, settings as settings_mod
 from jobportal.core.config import DATA
 
 KEYS = DATA / "ai_keys.json"  # the saved API keys: {provider id: {"key", "added_at", "via"}}
@@ -50,6 +50,7 @@ POLLINATIONS_KEY_DAYS = 30  # how long a key from Sign in with Pollinations last
 
 NO_PROVIDER = {"name": "AI", "wire": "chat", "base": "", "auth": "none"}  # stands in until one is connected
 NOT_CONNECTED = "Connect an AI first."
+CLAUDE_CODE_MISSING = "Install Claude Code and sign in to it once."
 LOCAL_KEY = "local"  # sent to a server that needs no key
 
 # Key sign-ins started but not finished, keyed by their state value: {provider, verifier, callback, created}. In memory only,
@@ -257,6 +258,8 @@ def problem(cfg: dict | None = None) -> str:
         return NOT_CONNECTED
     if entry["auth"] == "chatgpt":
         return "" if signin.status().get("signed_in") else "Sign in with ChatGPT."
+    if entry["auth"] == "claude_code":
+        return "" if osutil.claude_command() else CLAUDE_CODE_MISSING
     if entry.get("fields") and not entry["base"]:
         return f"Add the {entry['name']} address."
     if entry.get("needs_key") is False:
@@ -282,7 +285,7 @@ def status(cfg: dict | None = None) -> dict:
 def listing() -> list[dict]:
     """Every provider for the Connect popup, by name within each group: how it connects ("signin" or "key"), its group
     (signin, key, local or custom), its address fields, where to get a key, a note when one matters, and whether it has a
-    free tier or web search."""
+    free tier or web search. "plan" marks Claude Code, which runs on the user's Claude plan and takes no key."""
     def group(p: dict) -> str:
         if p["auth"] == "chatgpt" or p.get("signin"):
             return "signin"
@@ -291,7 +294,8 @@ def listing() -> list[dict]:
     rows = [{"id": pid, "name": p["name"], "group": group(p), "connect": "signin" if group(p) == "signin" else "key",
              "fields": p.get("fields", []), "needs_key": p.get("needs_key", p["auth"] == "key"), "key_url": p.get("key_url", ""),
              "key_prefix": p.get("key_prefix", ""), "note": p.get("note", ""), "free": bool(p.get("free")),
-             "search": bool(p.get("search")), "aliases": p.get("aliases", "")} for pid, p in PROVIDERS.items()]
+             "search": bool(p.get("search")), "aliases": p.get("aliases", ""), "plan": p["auth"] == "claude_code"}
+            for pid, p in PROVIDERS.items()]
     return sorted(rows, key=lambda row: row["name"].lower())
 
 

@@ -1,10 +1,13 @@
 """Every AI JobPortal can run on, as data. ai/providers.py holds the logic around this table.
 
 A provider needs only an entry here when it speaks one of the three request formats in ai/client.py ("wire"): OpenAI's
-Responses API, the chat completions API most services share, or Anthropic's Messages API. Keys of an entry:
+Responses API, the chat completions API most services share, or Anthropic's Messages API. The one exception is Claude Code
+(CLAUDE_CODE at the bottom), a program on this computer. Keys of an entry:
 - name: what the Connect popup shows. aliases: other words the popup's search finds it by.
-- wire: "responses", "chat" or "anthropic". base: the API's address. With "fields", it holds their ids, as in {region}.
-- auth: "chatgpt" (Sign in with ChatGPT) or "key". signin: it also offers a browser sign-in that makes the key.
+- wire: "responses", "chat", "anthropic" or "claude_code". base: the API's address. With "fields", it holds their ids, as
+  in {region}.
+- auth: "chatgpt" (Sign in with ChatGPT), "key", or "claude_code" (Claude Code's own sign-in). signin: it also offers a
+  browser sign-in that makes the key.
 - fields: address parts the user fills in. A field with the id "url" is the whole address.
 - needs_key: False for a service that works without one. local: it runs on this computer. custom: any other service.
 - key_url: where the user gets a key. key_prefix: how its keys start, as a hint.
@@ -15,6 +18,7 @@ Responses API, the chat completions API most services share, or Anthropic's Mess
 - note: one short line, only when leaving it out could cost the user something.
 
 A provider whose /models address doesn't exist still connects: the Connect popup then asks for a model name."""
+import os
 
 
 def _api(name: str, base: str, key_url: str = "", **more) -> dict:
@@ -190,3 +194,13 @@ PROVIDERS = {
     "custom": {"name": "Custom (OpenAI-compatible)", "wire": "chat", "base": "", "auth": "key", "custom": True, "needs_key": False,
                "fields": [{"id": "url", "label": "API address", "placeholder": "https://example.com/v1"}]},
 }
+
+
+# Claude Code on this computer, running AI tasks on the user's own Claude plan instead of an API key. It's for people who
+# work on JobPortal and want to test it on their own plan, so it's listed only when the environment variable
+# JOBPORTAL_CLAUDE_CODE is 1. Anthropic doesn't let apps offer their users Claude plan usage
+# (https://code.claude.com/docs/en/legal-and-compliance), so the list everyone sees leaves it out.
+CLAUDE_CODE = {"name": "Claude Code", "wire": "claude_code", "base": "", "auth": "claude_code", "local": True, "needs_key": False,
+               "search": True, "aliases": "claude anthropic plan subscription pro max", "note": "Uses your Claude plan's limits."}
+if os.environ.get("JOBPORTAL_CLAUDE_CODE") == "1":
+    PROVIDERS["claude_code"] = CLAUDE_CODE

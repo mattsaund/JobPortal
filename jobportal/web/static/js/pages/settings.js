@@ -255,6 +255,7 @@ function renderAIStatus() {
     ${optRow("Model", optText(u.model ? `${esc(u.model)}${u.model_note ? ` <span class="muted">(${esc(u.model_note)})</span>` : ""}` : "Default"))}
     ${optRow("Tasks", optText(tasks))}
     ${optRow("This session", optText(`${fmtTokens(+u.tokens || 0)} tokens, ${plural(+u.requests || 0, "request")}`))}
+    ${planText(u.plan) ? optRow("Claude plan", optText(esc(planText(u.plan)))) : ""}
     ${optRow("Web search", optText(search))}`);
 }
 // The session numbers change as tasks run, while this section is open.
