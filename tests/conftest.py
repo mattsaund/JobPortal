@@ -11,6 +11,7 @@ import pytest
 _HOME = Path(tempfile.mkdtemp(prefix="jobportal-test-"))
 os.environ["JOBPORTAL_HOME"] = str(_HOME)
 os.environ.pop("JOBPORTAL_PORT", None)
+os.environ.pop("JOBPORTAL_CLAUDE_CODE", None)  # Claude Code is never listed unless a test adds it (tests/test_claude_code.py)
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -37,6 +38,7 @@ def zero_data():
     profile._last_failure.clear()
     bus.state.update(running=False, active_agents={}, tokens=0, model=None, ai_requests=0)
     ai.web_search_ok, ai._limit_hit_at = None, 0.0
+    ai._plan.clear()
     ai._models.update(at=0.0, ids=[])
     signin._pending.clear()
     yield

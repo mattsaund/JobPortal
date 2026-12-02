@@ -116,13 +116,14 @@ function renderConnectBody() {
   box.innerHTML = keyFields(p) + note;
 }
 
-// The fields a provider needs: its address parts, and its key unless it has none.
+// The fields a provider needs: its address parts, and its key unless it has none. Claude Code (p.plan) needs neither, so
+// it shows only the Connect button, which checks that it's signed in.
 function keyFields(p, optional = false) {
   const saved = S.state.ai?.endpoints?.[p.id] || {};
   const fields = (p.fields || []).map((f) => `<label class="field"><span class="field-label">${esc(f.label)}</span>
       <input type="${f.id === "url" ? "url" : "text"}" data-endpoint="${esc(f.id)}" value="${esc(saved[f.id] ?? f.default ?? "")}" placeholder="${esc(f.placeholder || "")}" spellcheck="false" autocomplete="off"></label>`).join("");
   const held = S.state.ai?.keys?.[p.id];
-  const key = p.needs_key === false ? `<label class="field"><span class="field-label">API key <small>(optional)</small></span>
+  const key = p.plan ? "" : p.needs_key === false ? `<label class="field"><span class="field-label">API key <small>(optional)</small></span>
       <input type="password" id="connect-key" autocomplete="off" spellcheck="false"></label>`
     : `<label class="field"><span class="field-label">${optional ? "Or paste a key" : "API key"}${p.key_url ? ` <a class="text-button" href="${esc(p.key_url)}" target="_blank" rel="noopener">Get key ${icon("external")}</a>` : ""}</span>
       <input type="password" id="connect-key" autocomplete="off" spellcheck="false" placeholder="${esc(held || (p.key_prefix ? `${p.key_prefix}...` : ""))}"></label>`;

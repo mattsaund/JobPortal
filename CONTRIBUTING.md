@@ -146,7 +146,7 @@ JobPortal/
 │   │       ├── details.py      fetching a posting's full text later
 │   │       └── base.py         RawJob (one job as a source found it) and Ctx (shared requests, limits and the stop flag)
 │   ├── ai/                     the AI
-│   │   ├── client.py           every AI request, one loop with a wire for each kind of API (Responses, chat, Claude)
+│   │   ├── client.py           every AI request, one loop with a wire for each kind of API (Responses, chat, Claude), or Claude Code
 │   │   ├── provider_list.py    the 122 AI providers, as data
 │   │   ├── providers.py        the logic around them: the one in use, keys, addresses, status, browser sign-ins
 │   │   ├── signin.py           Sign in with ChatGPT
@@ -242,6 +242,7 @@ python -m ruff check . --fix         # fix what ruff can fix by itself
 | `test_api.py` | the HTTP API: setup, documents, downloads, leads, the Tracker, the Dream list, sources, security checks, Quit |
 | `test_ai.py` | Sign in with ChatGPT, the AI request loop and its result checks, against a mock OpenAI |
 | `test_providers.py` | the 122-provider list, keys, switching, the OpenRouter and Pollinations sign-ins, local servers, the chat and Claude wires, errors and short waits, model lists, providers with no model list or no tool calling |
+| `test_claude_code.py` | testing on your own Claude plan through Claude Code: the switch, how each task runs it, web tools, the plan's limits, errors and connecting |
 | `test_agnostic.py` | the rule filters for any job and any schooling, with 56 kinds of workers: their titles reach them and other work doesn't |
 | `test_catalog.py` | the source catalog and the newer company boards: every parser, field and country routing, the switches, and what happens when a site fails or refuses |
 | `test_schedule.py` | searching on a schedule: the clock rules, catching up, alerts, the login item on each system, the background server |
@@ -267,6 +268,13 @@ Add or update a test with every bug fix and every feature.
 - Drop `tests/fixtures/sample_resume.md` on Home to try setup without using your own resume.
 - Without an AI connected, anything that needs AI says to connect it first. That's expected. To try the AI, connect your
   own with Connect AI: a sign-in, a key (Google Gemini has a free tier), or a model server on your computer like Ollama.
+- To test on your own Claude plan instead of an API key, install [Claude Code](https://code.claude.com/docs/en/setup) and
+  sign in to it once. Then start JobPortal with `JOBPORTAL_CLAUDE_CODE=1` (macOS and Linux:
+  `JOBPORTAL_CLAUDE_CODE=1 ./run.sh`, Windows PowerShell: `$env:JOBPORTAL_CLAUDE_CODE = "1"` and then `.\run.ps1`), open
+  Connect AI and choose Claude Code under On this computer. Each AI task runs Claude Code on your plan, apart from your own
+  Claude Code settings. Searching pauses once 90% of your plan's 5-hour or weekly limit is used, and Settings, AI shows
+  how much is used. Claude Code is left out of the list unless you turn it on, because Anthropic doesn't let apps offer
+  their users Claude plan usage.
 - With a second data folder, scheduled searches in the background stay off unless you turn them on there. Only the data
   folder that added the login item ever removes it, so testing never undoes your own setup.
 - After changing the dashboard, click through every page you touched with the browser's developer console open (F12). Any

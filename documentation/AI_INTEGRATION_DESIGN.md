@@ -180,6 +180,12 @@ redirect.
   pauses searching for a while, and a short Retry-After wait is honored first.
 - Anthropic and Google do not let other apps sign people in with their Claude or Gemini subscriptions, so those come by
   API key.
+- For testing, someone working on JobPortal can run it on their own Claude plan through Claude Code on their computer. It's
+  listed only when they start JobPortal with `JOBPORTAL_CLAUDE_CODE=1`, since Anthropic doesn't let apps offer their users
+  Claude plan usage. Each task runs `claude -p` with the task's schema (`--json-schema`), in safe mode (none of their own
+  Claude Code settings), with no tools except WebSearch and WebFetch on web tasks, and without any API key in its
+  environment. JobPortal checks the result against the same schema as any other. New AI work waits once 90% of the plan's
+  5-hour or weekly limit is used.
 
 ### Models without tool calling
 

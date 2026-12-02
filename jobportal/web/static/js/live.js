@@ -36,7 +36,7 @@ function onEvent({ kind, data }) {
   switch (kind) {
     case "state": {  // the run state changed: a run started, moved to a new phase, counted more, or finished
       const wasRunning = S.state.running;
-      S.state = data;
+      S.state = { ...data, usage: data.usage || S.state.usage };  // the state leaves out the AI's numbers, which "usage" events keep
       renderFrame();
       if (S.route[0] === "leads") renderFeedHead();
       if (S.route[0] === "home") homeRunChanged();

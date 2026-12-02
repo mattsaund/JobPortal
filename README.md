@@ -193,6 +193,21 @@ Settings, Data shows the exact path. To start over, quit JobPortal and delete th
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). It has the team list, what to install, a map of the code and how to run the
 tests, plus how the code works. Our course documents and design ideas are in [documentation/](documentation/).
 
+### Testing on your own Claude plan
+
+You can test JobPortal on your own Claude plan instead of an API key. Install
+[Claude Code](https://code.claude.com/docs/en/setup), sign in to it once, and start JobPortal with the testing switch:
+
+```
+JOBPORTAL_CLAUDE_CODE=1 ./run.sh                   # macOS and Linux
+$env:JOBPORTAL_CLAUDE_CODE = "1"; .\run.ps1        # Windows PowerShell
+```
+
+Then open Connect AI and choose Claude Code under On this computer. Each AI task runs your Claude Code, so it uses your
+plan's limits. Settings, AI shows how much of the plan is used, and new AI work pauses once 90% of the 5-hour or weekly
+limit is used. Claude Code only shows up with the switch on, because Anthropic doesn't let apps offer their users Claude
+plan usage.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
