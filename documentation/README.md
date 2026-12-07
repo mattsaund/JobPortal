@@ -11,7 +11,8 @@ not sure where something goes, put it here and mention it in the group chat.
 | [INTERFACE_CONTRACTS.md](INTERFACE_CONTRACTS.md) | what each part of JobPortal promises the others: the main request and response shapes, live events, internal functions, data and errors |
 | [DESIGN_RATIONALE.md](DESIGN_RATIONALE.md) | why JobPortal is built this way: separation of concerns, cohesion and coupling, the major tradeoff and the AI |
 | [AI_INTEGRATION_DESIGN.md](AI_INTEGRATION_DESIGN.md) | how the AI fits in, the AI providers, and models without tool calling |
-| [QUALITY_EVIDENCE.md](QUALITY_EVIDENCE.md) | the Unit 8 evidence: CI/CD, test coverage, benchmarks, code review and a live trial |
+| [QUALITY_EVIDENCE.md](QUALITY_EVIDENCE.md) | the Unit 8 evidence: CI/CD, test coverage, benchmarks, code review, a live trial and a trial with a real AI |
+| [CONTRIBUTIONS.md](CONTRIBUTIONS.md) | the team, each person's role, and what they contributed, from the repository's records |
 | [USER_TESTING.md](USER_TESTING.md) | how to run the classmate trial and the desktop alert check on real computers |
 | [evidence/](evidence/) | screenshots of green CI and Release runs on GitHub Actions |
 | [screenshots/](screenshots/) | pictures of the app with a fictional user, for the README and the manual |

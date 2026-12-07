@@ -6,17 +6,21 @@ in a pull request like any other change.
 
 ## The team
 
+Group 3 of CMSC 495 7304, fall 2026. The roles are the ones in our Unit 3 design specification. What each person built
+is in [documentation/CONTRIBUTIONS.md](documentation/CONTRIBUTIONS.md), from the repository's own records.
+
 | Name | Role |
 |---|---|
-| `Matthew Saunders` | `Lead Architect` |
-| `Joshua Pitter` | `Lead Architect` |
-| `Earth Patel` | `Interface Designer` |
-| `Sinedje Takoumbo Landry` | `Integration Lead` |
-| `Rebecca Streight` | `Interface Designer` |
-| `<NAME>` | `<ROLE>` |
-| `<NAME>` | `<ROLE>` |
-| `<NAME>` | `<ROLE>` |
-| `<NAME>` | `<ROLE>` |
+| Matthew Saunders | Lead Architect |
+| Joshua Pitter | Lead Architect |
+| Rebecca Streight | Interface Designer |
+| Earth Patel | Interface Designer |
+| Sinedje Takoumbo Landry | Integration Lead |
+| Kaneki Ramos | Integration Lead |
+| Renish Shresha | Integration Lead |
+| Ronnie Allen | Team member |
+| Cesar Pazos | Team member |
+| Christopher Sullivan | Team member |
 
 ## What you need to install
 
@@ -337,7 +341,7 @@ Add or update a test with every bug fix and every feature.
 1. Bump `__version__` in `jobportal/__init__.py`, and update "What's new" in `packaging/release-notes.md`.
 2. Dry-run the Release workflow first: `gh workflow run release.yml --ref main` builds and tests every app without
    publishing anything.
-3. Commit, then push a version tag: `git tag v0.5.0 && git push origin v0.5.0`.
+3. Commit, then push a version tag: `git tag v1.0.0 && git push origin v1.0.0`.
 4. The Release workflow builds the Windows installer, two macOS disk images (Apple Silicon, and Intel on GitHub's Intel
    runner, which GitHub keeps until fall 2027) and the Linux AppImage, checks that each one starts and prints a PDF, and
    publishes them on the Releases page.
