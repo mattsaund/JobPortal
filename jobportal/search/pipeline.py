@@ -457,6 +457,13 @@ class Pipeline:
               "LIMIT max(0, (SELECT COUNT(*) FROM candidates) - ?))", (BACKLOG_MAX,))
         return kept
 
+    @staticmethod
+    def backlog_size() -> int:
+        """How many candidates wait in the backlog for the next run. The run's "backlog for next run" stat shows this, so it
+        stays right when candidates are saved twice in one run: when the triage cap is reached, and again at the end for
+        the ones that slower sources found after that."""
+        return db.one("SELECT COUNT(*) n FROM candidates")["n"]
+
     async def triage_worker(self, worker: int) -> None:
         """One of the triage workers that run side by side. Each loops: wait until the pool holds enough candidates (or
         collection is over), enrich a batch, triage it. When the run's triage cap is reached, worker 0 saves what's left in
@@ -468,7 +475,7 @@ class Pipeline:
                 if self.pool and worker == 0:
                     kept = self.save_backlog()
                     self.log("triage", f"triage cap reached ({cap}); {kept} candidates saved to the backlog, to be triaged first next run", "warn")
-                    self.stats["backlog for next run"] = kept
+                    self.stats["backlog for next run"] = self.backlog_size()
                     self.pool.clear()
                 return
             if len(self.pool) < batch_size and not self.collecting_done.is_set():
@@ -690,7 +697,8 @@ class Pipeline:
         for task in packagers + self.triagers:
             task.cancel()
         if self.pool:  # never lose untriaged candidates: they're triaged first next run
-            self.stats["backlog for next run"] = self.save_backlog()
+            self.save_backlog()
+            self.stats["backlog for next run"] = self.backlog_size()
             self.pool.clear()
         if status == "stopped":
             ai.kill_all()
