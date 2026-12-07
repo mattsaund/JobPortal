@@ -9,7 +9,7 @@ meetings, course documents and the presentation video, isn't counted here.
 
 | Name | Role | GitHub | Commits | Pull requests |
 |---|---|---|---|---|
-| Matthew Saunders | Lead Architect | [mattsaund](https://github.com/mattsaund) | 199 | #7, #8, #10, #12, #15, #16, #17, #18 |
+| Matthew Saunders | Lead Architect | [mattsaund](https://github.com/mattsaund) | 200 | #7, #8, #10, #12, #15 to #19 |
 | Joshua Pitter | Lead Architect | [youngblackkid](https://github.com/youngblackkid) | 2 | #13 |
 | Rebecca Streight | Interface Designer | [becsmich](https://github.com/becsmich) | 21 | #5, #6 |
 | Earth Patel | Interface Designer | [Rudra-Earth](https://github.com/Rudra-Earth) | 10 | #1, #2, #3, #4, #11, #14 |
@@ -20,7 +20,7 @@ meetings, course documents and the presentation video, isn't counted here.
 | Cesar Pazos | Team member | | 0 | |
 | Christopher Sullivan | Team member | | 0 | |
 
-Commits count each person's own commits on `main`, without merge commits. Five people have work in the repository, and 18
+Commits count each person's own commits on `main`, without merge commits. Five people have work in the repository, and 19
 pull requests were merged.
 
 ## What each person contributed
