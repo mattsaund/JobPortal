@@ -12,6 +12,7 @@ in a pull request like any other change.
 | `Joshua Pitter` | `Lead Architect` |
 | `Earth Patel` | `Interface Designer` |
 | `Sinedje Takoumbo Landry` | `Integration Lead` |
+| `Rebecca Streight` | `Interface Designer` |
 | `<NAME>` | `<ROLE>` |
 | `<NAME>` | `<ROLE>` |
 | `<NAME>` | `<ROLE>` |
