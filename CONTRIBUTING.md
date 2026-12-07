@@ -148,6 +148,7 @@ JobPortal/
 │   │       └── base.py         RawJob (one job as a source found it) and Ctx (shared requests, limits and the stop flag)
 │   ├── ai/                     the AI
 │   │   ├── client.py           every AI request, one loop with a wire for each kind of API (Responses, chat, Claude), or Claude Code
+│   │   ├── webfetch.py         fetch_url, the tool that reads one public web page for the AI (and refuses every other address)
 │   │   ├── provider_list.py    the 122 AI providers, as data
 │   │   ├── providers.py        the logic around them: the one in use, keys, addresses, status, browser sign-ins
 │   │   ├── signin.py           Sign in with ChatGPT
