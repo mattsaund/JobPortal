@@ -1,16 +1,16 @@
 ## What's new
 
-- **Any AI.** There's no default AI now. One Connect AI popup lists 122 providers: ChatGPT, OpenRouter and Pollinations by
-  browser sign-in, 104 by API key, 14 servers on your own computer (Ollama, LM Studio and others), and any
-  OpenAI-compatible address.
-- **Any job, any schooling.** The filters now work for every kind of work, from nursing and teaching to welding, kitchens
-  and farms. Schooling choices now include no formal schooling, some high school and military training.
-- **Search everywhere.** 85 more job sites and public job services, 27 more hiring systems for company boards, and more AI
-  hunt missions. The Muse is gone because it shut down.
-- **Full-screen menus.** Every page runs edge to edge with no cards. Page titles and tabs sit in a slim top bar, and Leads
-  is a list with the details beside it.
-- **Far fewer words** on every screen.
-- **Export on Leads.** Download a zip with a spreadsheet of your leads and a folder of tailored documents for each.
+JobPortal 1.0.0 is the version our team turns in for CMSC 495 7304. It has everything from 0.5.0, plus:
+
+- **Tested end to end with a real AI.** A fictional student went from an empty install to a ranked list and two tailored
+  applications on Claude Sonnet. The numbers are in the quality evidence, next to the tests, coverage and benchmarks.
+- **Settings, AI shows the right numbers** as soon as it opens. It used to show 0 tokens until the next AI task.
+- **The whole team is credited.** CONTRIBUTING.md and the license list everyone in the group, and a new contributions page
+  shows what each person built.
+- **Safer to change.** The tool that reads web pages for the AI now has a module of its own, apart from the rest of the
+  AI code.
+- **For people working on JobPortal:** start it with `JOBPORTAL_CLAUDE_CODE=1` to test on your own Claude plan through
+  Claude Code instead of an API key. It's off for everyone else.
 
 Download the file for your system and open it. There's nothing else to install.
 

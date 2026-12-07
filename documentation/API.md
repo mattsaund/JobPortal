@@ -1,4 +1,4 @@
-# JobPortal API reference (v0.5.0)
+# JobPortal API reference (v1.0.0)
 
 Every endpoint of JobPortal's local server, which only answers on this computer (http://127.0.0.1:8788 by default). The
 dashboard uses all of them. While JobPortal runs, FastAPI serves the same API as interactive docs at
@@ -51,7 +51,7 @@ Every AI JobPortal can run on, for the Connect popup.
 
 ### `PUT /api/ai/key`
 
-Connect a provider by key or address, {"provider": id, "key": "...", "endpoint": {field: value}, "model": "..."}, and switch to it. An empty key keeps the one already saved. The connection is checked first by asking the provider for its model list, so a wrong key or address is caught now rather than in the middle of a search. One the provider refuses is not kept (401 with the reason). A provider with no model list answers 409 until a model is named, and is then checked with one small real request. Returns the status and the models.
+Connect a provider by key or address, {"provider": id, "key": "...", "endpoint": {field: value}, "model": "..."}, and switch to it. An empty key keeps the one already saved. The connection is checked first by asking the provider for its model list, so a wrong key or address is caught now rather than in the middle of a search. One the provider refuses is not kept (401 with the reason). A provider with no model list answers 409 until a model is named, and is then checked with one small real request. Claude Code takes no key and is always checked with one small request, which shows whether it's signed in. Returns the status and the models.
 
 ### `DELETE /api/ai/connection`
 
