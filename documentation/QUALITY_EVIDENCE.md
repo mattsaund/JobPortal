@@ -30,11 +30,11 @@ These are the runs on the 1.0.0 code from 2026-12-07.
 | CI | [47941918150](https://github.com/mattsaund/JobPortal/actions/runs/47941918150) | `update1.0.0`, 8 jobs (5 test, 3 launcher) | success |
 | Writing rules | [47941918314](https://github.com/mattsaund/JobPortal/actions/runs/47941918314) | `update1.0.0`, 1 job | success |
 | Release (dry run) | [47941923695](https://github.com/mattsaund/JobPortal/actions/runs/47941923695) | 4 builds, each started and smoke tested, nothing published | success |
-| Release | [v1.0.0 on the Releases page](https://github.com/mattsaund/JobPortal/releases/tag/v1.0.0) | tag `v1.0.0`, 4 builds and the publish | runs when the tag is pushed |
+| Release | [47944398274](https://github.com/mattsaund/JobPortal/actions/runs/47944398274) | tag `v1.0.0`, 4 builds and the publish on the [Releases page](https://github.com/mattsaund/JobPortal/releases/tag/v1.0.0). The Apple Silicon build got no GitHub runner on the first attempt and passed when run again | success |
 
-Through December 7, before the 1.0.0 pull request, CI ran 80 times and 64 runs passed. All 15 failures were on branches,
-where they did their job and kept broken changes off `main`. On `main`, 18 of 19 runs passed, and the other was canceled on
-October 29. A few runs were started again after GitHub's macOS runners stayed queued or GitHub had an outage, and the
+Through December 7, including the 1.0.0 pull request and its merge, CI ran 83 times and 67 runs passed. All 15 failures
+were on branches, where they did their job and kept broken changes off `main`. On `main`, 19 of 20 runs passed, and the
+other was canceled on October 29. A few runs were started again after GitHub's macOS runners stayed queued or GitHub had an outage, and the
 second try passed each time.
 
 A green CI run, with every test and launcher job passing on all three systems:
@@ -214,7 +214,7 @@ Pull requests open with [a template](../.github/pull_request_template.md) in thr
 - **Review checklist, for the reviewer:** code quality and readability, security, performance, integration, documentation
   and tests.
 
-GitHub shows 18 merged pull requests from five people on the team. None of them has a formal GitHub review. Branch
+GitHub shows 19 merged pull requests from five people on the team. None of them has a formal GitHub review. Branch
 protection isn't on either, so the review step is a team rule that GitHub doesn't enforce, and CI is the check every pull
 request did pass. The reviews we did happened outside the Review changes button, and each one changed the code:
 
