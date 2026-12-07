@@ -275,6 +275,23 @@ def test_backlog_keeps_each_candidates_own_rule_score():
     assert db.one("SELECT rule_score FROM candidates WHERE fingerprint='fp1'")["rule_score"] == 50  # the bonus doesn't pile up
 
 
+def test_the_backlog_count_includes_candidates_found_after_the_triage_cap():
+    """The triage cap saves the pool to the backlog, and slower sources can still add candidates after that. The run's
+    count of what waits for the next run must cover both saves, not only the last one."""
+    async def scenario():
+        run = pipeline.Pipeline("boards")
+        run.cfg["run"]["max_triage"] = 0  # the cap is already reached
+        for i in range(2):
+            run.pool[f"early{i}"] = (50.0, RawJob("ats", f"Data Intern {i}", "Contoso", f"https://jobs.example.com/e{i}"))
+        await run.triage_worker(0)  # saves both to the backlog and empties the pool
+        assert run.stats["backlog for next run"] == 2 and not run.pool
+        run.pool["late"] = (40.0, RawJob("ats", "Support Intern", "Contoso", "https://jobs.example.com/late"))  # a slow source
+        await run._wrap_up("done", [])
+        return run.stats["backlog for next run"]
+
+    assert asyncio.run(scenario()) == 3 == db.one("SELECT COUNT(*) n FROM candidates")["n"]
+
+
 def triage_answer(score_for) -> callable:
     """A fake triage AI that scores each item with score_for(item)."""
     def answer(prompt: str) -> dict:

@@ -8,7 +8,7 @@ from conftest import STANDARD_ANSWERS
 from fastapi.testclient import TestClient
 from test_search import make_cfg, triage_answer
 
-from jobportal.ai import client as ai
+from jobportal.ai import webfetch
 from jobportal.core import db, settings
 from jobportal.search import packages, pipeline, posts
 from jobportal.search.collectors import COLLECTORS, ats, feeds
@@ -98,10 +98,10 @@ def test_x_search_with_the_users_own_key():
 def test_fetch_url_opens_any_public_page(monkeypatch):
     async def public(host):
         return "93.184.215.14"
-    monkeypatch.setattr(ai, "_public_address", public)
+    monkeypatch.setattr(webfetch, "_public_address", public)
     for url in ("https://www.linkedin.com/posts/someone-hiring", "https://x.com/example/status/1", "https://m.facebook.com/groups/1",
                 "https://www.ziprecruiter.com/c/Example/Job/Nurse", "https://www.indeed.com/viewjob?jk=1"):
-        refusal, target = asyncio.run(ai._check_url(url))
+        refusal, target = asyncio.run(webfetch._check_url(url))
         assert refusal == "" and target["host"] == url.split("/")[2], url
 
 

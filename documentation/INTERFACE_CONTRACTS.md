@@ -47,7 +47,9 @@ while the app runs.
 }
 ```
 
-`group` is `signin`, `key`, `local` or `custom`. A key is never returned, only its last four characters.
+`group` is `signin`, `key`, `local` or `custom`. A key is never returned, only its last four characters. Every row also
+has `aliases` (more words the search finds it by) and `plan`, which is true only for Claude Code: it runs on the user's
+own Claude plan, takes no key and is listed only when JobPortal starts with `JOBPORTAL_CLAUDE_CODE=1`.
 
 `PUT /api/ai/key` connects a provider by key or address.
 
@@ -102,7 +104,7 @@ puts one section back to its default.
 | `lead` | a lead's summary, or null when many changed |
 | `run_done` | `run_id`, `status`, `stats` |
 | `ai` | the AI's status (`providers.status()`) |
-| `usage` | the model, tasks running, session tokens and requests |
+| `usage` | the model, tasks running, session tokens and requests, `capped`, and `plan` (with Claude Code, how much of the Claude plan's 5-hour and weekly limits is used) |
 | `agents` | the AI tasks running now |
 | `tokens` | tokens used since startup |
 | `profile`, `profile_status` | the profile changed, or a build moved on |
@@ -123,6 +125,10 @@ async def run(prompt: str, *, system: str, schema: dict, stage: str, purpose: st
 
 async def models(force: bool = False) -> list[str]   # the account's models, best default first
 def setup_problem() -> str                           # why the AI can't run, or ""
+def usage() -> dict                                  # the sidebar's AI numbers, the same as the "usage" event
+
+# ai/webfetch.py: fetch_url, the one web tool JobPortal runs itself for the AI
+async def fetch_public(url: str) -> str              # a public page's text, or why not. Never raises
 
 # ai/providers.py
 def current(cfg: dict | None = None) -> str          # the provider in use, or ""

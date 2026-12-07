@@ -4,7 +4,7 @@ JobPortal finds jobs that fit you and gets every application ready to send. It w
 schooling, from farm work with no diploma to nursing, teaching, the trades and tech. It runs on your own computer, with
 any AI you choose.
 
-It's our capstone project for **CMSC 495 7304**.
+It's our capstone project for **CMSC 495 7304**, and version 1.0.0 is the one we turn in.
 
 ![Home with the questions, next moves and top leads](documentation/screenshots/home.png)
 
@@ -129,9 +129,9 @@ All made with a fictional user.
 - [x] Export of leads as a spreadsheet with a folder of documents for each
 - [x] Screenshots
 - [x] CI/CD, test coverage and benchmark evidence: [documentation/QUALITY_EVIDENCE.md](documentation/QUALITY_EVIDENCE.md)
+- [x] A trial with a real AI, from an empty install to ranked jobs and tailored applications
+- [x] Version 1.0.0, the release we turn in for the course
 - [ ] User testing with classmates
-- [ ] Demo video
-- [ ] Final presentation
 
 ## To do
 
@@ -143,12 +143,9 @@ All made with a fictional user.
       [documentation/USER_TESTING.md](documentation/USER_TESTING.md).
 - [ ] Check desktop notifications on a real Windows PC and a real Mac. v0.3.0 changed how they're sent (a security fix),
       and it was only tested with stand-ins. Settings, Appearance, Test makes it a one-click check.
-
-### Course deliverables (from the assignment PDFs)
-
-- [ ] Unit 5, the parts only teammates can do: each person's own commits and pull request reviews, a peer review of one
-      teammate's module, and a 250-word refinement report on technical debt.
-- [ ] Unit 8: the 10 to 15 minute video, each person's 1,300-word paper, and team names and contributions.
+- [ ] Measure how good the AI's fit scores are: hand-label a set of postings for a few fictional people and compare.
+- [ ] Move usage recording out of `ai/client.py`, the other half of a teammate's suggestion on #14.
+- [ ] Turn on branch protection and require one approving review on every pull request.
 
 ## Built with
 
@@ -161,15 +158,15 @@ All made with a fictional user.
 
 ## How it fits together
 
-Our UML architecture diagram from Unit 3. The dashboard talks to a local server on your own computer, and the server's
-packages do the work. The only traffic that leaves your computer is the AI you connected and the visits to job sites. With
-an AI server on your own computer, the AI stays there too. The diagram was drawn for v0.3.0, so it still shows OpenAI as
-the only AI, `style.css`, and fewer job sources.
+Our UML architecture diagram, first drawn for Unit 3 and updated for 1.0.0. The dashboard talks to a local server on your
+own computer, and the server's packages do the work. The only traffic that leaves your computer is the AI you connected
+and the visits to job sites. With an AI server on your own computer, the AI stays there too.
 
-![UML component diagram of JobPortal](documentation/school/2026-10-31%20UML%20architecture%20diagram.png)
+![UML component diagram of JobPortal](documentation/school/2026-12-07%20UML%20architecture%20diagram.png)
 
-There's a [PDF](documentation/school/2026-10-31%20UML%20architecture%20diagram.pdf) and an
-[SVG](documentation/school/2026-10-31%20UML%20architecture%20diagram.svg) of it too.
+There's a [PDF](documentation/school/2026-12-07%20UML%20architecture%20diagram.pdf) and an
+[SVG](documentation/school/2026-12-07%20UML%20architecture%20diagram.svg) of it too. The
+[Unit 3 version](documentation/school/2026-10-31%20UML%20architecture%20diagram.png) is kept as we turned it in.
 
 ## Your data
 
@@ -187,6 +184,24 @@ Settings, Data shows the exact path. To start over, quit JobPortal and delete th
 - Each AI task sends your AI only what it needs. Your answers about gender, race, veteran status and disability are never
   sent. They only fill in the copy-and-paste kit for application forms.
 - Tailored resumes can reorder and reword things, but they never make up experience, dates, numbers or skills.
+
+## Team
+
+Group 3 of CMSC 495 7304, fall 2026. [documentation/CONTRIBUTIONS.md](documentation/CONTRIBUTIONS.md) shows what each
+person contributed, from the repository's commits and pull requests.
+
+| Name | Role |
+|---|---|
+| Matthew Saunders | Lead Architect |
+| Joshua Pitter | Lead Architect |
+| Rebecca Streight | Interface Designer |
+| Earth Patel | Interface Designer |
+| Sinedje Takoumbo Landry | Integration Lead |
+| Kaneki Ramos | Integration Lead |
+| Renish Shresha | Integration Lead |
+| Ronnie Allen | Team member |
+| Cesar Pazos | Team member |
+| Christopher Sullivan | Team member |
 
 ## Working on JobPortal
 

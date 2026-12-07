@@ -9,7 +9,7 @@ from urllib.parse import parse_qs, urlparse
 import httpx
 import pytest
 
-from jobportal.ai import client as ai, providers, signin
+from jobportal.ai import client as ai, providers, signin, webfetch
 from jobportal.core import bus, db
 
 
@@ -368,7 +368,7 @@ def test_fetch_refuses_local_private_and_malformed_addresses():
     urls = ("http://127.0.0.1:8788/api/settings", "http://localhost/", "http://192.168.1.10/", "http://[::1]/", "file:///etc/passwd",
             "http://[::1", "http://example.com:99999/", f"http://{'a' * 64}.com/")
     for url in urls:
-        text = asyncio.run(ai.fetch_public(url))  # always a reply for the model, never an exception
+        text = asyncio.run(webfetch.fetch_public(url))  # always a reply for the model, never an exception
         assert any(s in text for s in ("can't be fetched", "Only public", "isn't a valid URL")), url
 
 
@@ -380,14 +380,14 @@ def test_fetch_connects_to_the_address_it_checked(monkeypatch):
     def getaddrinfo(host, port):
         lookups.append(host)
         return [(None, None, None, "", ("93.184.215.14", 0))]
-    monkeypatch.setattr(ai.socket, "getaddrinfo", getaddrinfo)
+    monkeypatch.setattr(webfetch.socket, "getaddrinfo", getaddrinfo)
 
     def handler(request: httpx.Request) -> httpx.Response:
         seen.update(url=str(request.url), host=request.headers["host"], sni=request.extensions.get("sni_hostname"))
         return httpx.Response(200, headers={"content-type": "text/html"}, content=b"<p>Software Engineering Intern</p>")
     real = httpx.AsyncClient
-    monkeypatch.setattr(ai.httpx, "AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handler), **kw))
-    text = asyncio.run(ai.fetch_public("https://jobs.example.com/apply?id=7"))
+    monkeypatch.setattr(webfetch.httpx, "AsyncClient", lambda **kw: real(transport=httpx.MockTransport(handler), **kw))
+    text = asyncio.run(webfetch.fetch_public("https://jobs.example.com/apply?id=7"))
     assert "Software Engineering Intern" in text and lookups == ["jobs.example.com"]
     assert seen == {"url": "https://93.184.215.14/apply?id=7", "host": "jobs.example.com", "sni": "jobs.example.com"}
 
