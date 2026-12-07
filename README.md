@@ -158,15 +158,15 @@ All made with a fictional user.
 
 ## How it fits together
 
-Our UML architecture diagram from Unit 3. The dashboard talks to a local server on your own computer, and the server's
-packages do the work. The only traffic that leaves your computer is the AI you connected and the visits to job sites. With
-an AI server on your own computer, the AI stays there too. The diagram was drawn for v0.3.0, so it still shows OpenAI as
-the only AI, `style.css`, and fewer job sources.
+Our UML architecture diagram, first drawn for Unit 3 and updated for 1.0.0. The dashboard talks to a local server on your
+own computer, and the server's packages do the work. The only traffic that leaves your computer is the AI you connected
+and the visits to job sites. With an AI server on your own computer, the AI stays there too.
 
-![UML component diagram of JobPortal](documentation/school/2026-10-31%20UML%20architecture%20diagram.png)
+![UML component diagram of JobPortal](documentation/school/2026-12-07%20UML%20architecture%20diagram.png)
 
-There's a [PDF](documentation/school/2026-10-31%20UML%20architecture%20diagram.pdf) and an
-[SVG](documentation/school/2026-10-31%20UML%20architecture%20diagram.svg) of it too.
+There's a [PDF](documentation/school/2026-12-07%20UML%20architecture%20diagram.pdf) and an
+[SVG](documentation/school/2026-12-07%20UML%20architecture%20diagram.svg) of it too. The
+[Unit 3 version](documentation/school/2026-10-31%20UML%20architecture%20diagram.png) is kept as we turned it in.
 
 ## Your data
 
