@@ -1,7 +1,7 @@
 # Team and contributions
 
 JobPortal was built by Group 3 of CMSC 495 7304 in fall 2026, from the first commit on October 28 to version 1.0.0 on
-December 8. The names and roles come from our Unit 3 design specification. What each person contributed comes from the
+December 7. The names and roles come from our Unit 3 design specification. What each person contributed comes from the
 repository's own records: commits, pull requests and the files they added. Work done outside the repository, like
 meetings, course documents and the presentation video, isn't counted here.
 
@@ -9,7 +9,7 @@ meetings, course documents and the presentation video, isn't counted here.
 
 | Name | Role | GitHub | Commits | Pull requests |
 |---|---|---|---|---|
-| Matthew Saunders | Lead Architect | [mattsaund](https://github.com/mattsaund) | COMMITS_MATT | #7, #8, #10, #12, #15, #16, #17, #18 |
+| Matthew Saunders | Lead Architect | [mattsaund](https://github.com/mattsaund) | 197 | #7, #8, #10, #12, #15, #16, #17, #18 |
 | Joshua Pitter | Lead Architect | [youngblackkid](https://github.com/youngblackkid) | 2 | #13 |
 | Rebecca Streight | Interface Designer | [becsmich](https://github.com/becsmich) | 21 | #5, #6 |
 | Earth Patel | Interface Designer | [Rudra-Earth](https://github.com/Rudra-Earth) | 10 | #1, #2, #3, #4, #11, #14 |
